@@ -21,9 +21,7 @@ export function quote({ quantity, couponCode = null }) {
   const discountCents = coupon ? Math.round((subtotalCents * coupon.percentOff) / 100) : 0;
   const discountedSubtotalCents = subtotalCents - discountCents;
 
-  // Free shipping is earned on what the customer actually pays for the goods,
-  // so the threshold is checked against the discounted subtotal.
-  const freeShipping = discountedSubtotalCents >= shipping.freeThresholdCents;
+  const freeShipping = subtotalCents >= shipping.freeThresholdCents;
   const shippingCents = freeShipping ? 0 : shipping.flatRateCents;
 
   return {

@@ -9,64 +9,109 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <p class="brand">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M7 23l6.5-11 4 6.5 2.5-4L25 23z" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">Example Outfitters</span>
+      </p>
+      <p class="secure-note">Secure checkout</p>
+    </div>
+  </header>
+
   <main class="checkout" data-testid="checkout">
-    <h1>Checkout</h1>
+    <div class="page-title">
+      <h1>Checkout</h1>
+      <p class="page-subtitle">Review your cart, add a coupon and place your order.</p>
+    </div>
 
-    <section class="panel" aria-labelledby="cart-heading">
-      <h2 id="cart-heading">Your cart</h2>
-      <p class="item-name" data-testid="product-name">Everyday Daypack 24L</p>
-      <p class="muted">Unit price: <span data-testid="product-price">$60.00</span></p>
-      <label class="field">
-        <span>Quantity</span>
-        <input data-testid="product-quantity" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" autocomplete="off">
-      </label>
-    </section>
+    <div class="layout">
+      <div class="column">
+        <section class="card" aria-labelledby="cart-heading">
+          <h2 id="cart-heading">Your cart</h2>
+          <div class="cart-item">
+            <div class="item-thumb" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M14 11a6 6 0 0 1 12 0"/>
+                <rect x="9" y="11" width="22" height="24" rx="6"/>
+                <path d="M9 19h22"/>
+                <path d="M14 24h12v6a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"/>
+              </svg>
+            </div>
+            <div class="item-details">
+              <p class="item-name" data-testid="product-name">Everyday Daypack 24L</p>
+              <p class="item-meta">SKU EX-DP-24</p>
+              <p class="item-price">Unit price: <span data-testid="product-price">$60.00</span></p>
+            </div>
+            <label class="field qty-field">
+              <span class="field-label">Quantity</span>
+              <input data-testid="product-quantity" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" autocomplete="off">
+            </label>
+          </div>
+        </section>
 
-    <section class="panel" aria-labelledby="coupon-heading">
-      <h2 id="coupon-heading">Coupon</h2>
-      <form class="coupon-form" data-testid="coupon-form" novalidate>
-        <label class="field">
-          <span>Coupon code</span>
-          <input data-testid="coupon-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        </label>
-        <button type="submit" data-testid="apply-coupon">Apply</button>
-      </form>
-      <p class="coupon-message" data-testid="coupon-message" data-status="idle" role="status" aria-live="polite"></p>
-    </section>
+        <section class="card" aria-labelledby="coupon-heading">
+          <h2 id="coupon-heading">Coupon</h2>
+          <form class="coupon-form" data-testid="coupon-form" novalidate>
+            <label class="field coupon-field">
+              <span class="field-label">Coupon code</span>
+              <input data-testid="coupon-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </label>
+            <button type="submit" class="secondary" data-testid="apply-coupon">Apply</button>
+          </form>
+          <p class="coupon-message" data-testid="coupon-message" data-status="idle" role="status" aria-live="polite"></p>
+        </section>
+      </div>
 
-    <section class="panel" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">Order summary</h2>
-      <dl class="totals">
-        <div class="row">
-          <dt>Subtotal</dt>
-          <dd data-testid="subtotal">$60.00</dd>
-        </div>
-        <div class="row" data-show="discount" hidden>
-          <dt data-testid="discount-label">Discount</dt>
-          <dd data-testid="discount-amount">$0.00</dd>
-        </div>
-        <div class="row" data-show="discount" hidden>
-          <dt>Subtotal after discount</dt>
-          <dd data-testid="discounted-subtotal">$60.00</dd>
-        </div>
-        <div class="row">
-          <dt>Shipping</dt>
-          <dd data-testid="shipping-amount">$8.00</dd>
-        </div>
-        <div class="row total">
-          <dt>Total</dt>
-          <dd data-testid="order-total">$68.00</dd>
-        </div>
-      </dl>
-      <p class="note" data-testid="shipping-note">Spend $40.00 more to get free shipping.</p>
-      <button type="button" class="primary" data-testid="place-order">Place order</button>
-    </section>
+      <aside class="column column-summary" aria-label="Order">
+        <section class="card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Order summary</h2>
+          <dl class="totals">
+            <div class="row">
+              <dt>Subtotal</dt>
+              <dd data-testid="subtotal">$60.00</dd>
+            </div>
+            <div class="row discount" data-show="discount" hidden>
+              <dt data-testid="discount-label">Discount</dt>
+              <dd data-testid="discount-amount">$0.00</dd>
+            </div>
+            <div class="row" data-show="discount" hidden>
+              <dt>Subtotal after discount</dt>
+              <dd data-testid="discounted-subtotal">$60.00</dd>
+            </div>
+            <div class="row">
+              <dt>Shipping</dt>
+              <dd class="shipping-cell">
+                <span class="badge" data-show="free-shipping" hidden>Free</span>
+                <span data-testid="shipping-amount">$8.00</span>
+              </dd>
+            </div>
+            <div class="row total">
+              <dt>Total</dt>
+              <dd data-testid="order-total">$68.00</dd>
+            </div>
+          </dl>
+          <p class="note">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <circle cx="8" cy="8" r="6.25"/>
+              <path d="M8 7.25v3.5M8 5.25h.01"/>
+            </svg>
+            <span data-testid="shipping-note">Spend $40.00 more to get free shipping.</span>
+          </p>
+          <button type="button" class="primary" data-testid="place-order">Place order</button>
+          <p class="fine-print">Demo only: no payment is taken.</p>
+        </section>
 
-    <section class="panel confirmation" data-testid="order-confirmation" data-show="confirmation" hidden>
-      <h2>Order placed</h2>
-      <p>Reference <span data-testid="order-reference">EX-1001</span></p>
-      <p>Total charged: <strong data-testid="confirmation-total"></strong></p>
-    </section>
+        <section class="card confirmation" data-testid="order-confirmation" data-show="confirmation" hidden>
+          <h2>Order placed</h2>
+          <p>Reference <span data-testid="order-reference">EX-1001</span></p>
+          <p>Total charged: <strong data-testid="confirmation-total"></strong></p>
+        </section>
+      </aside>
+    </div>
   </main>
 </body>
 </html>
