@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "app": {
+    "command": ["node", "server.mjs"],
+    "readyPath": "/"
+  },
+  "viewport": { "width": 1280, "height": 900 },
+  "journeys": [
+    {
+      "id": "coupon-free-shipping-threshold",
+      "name": "Coupon keeps the order under the free-shipping threshold",
+      "steps": [
+        {
+          "id": "open",
+          "name": "Open the cart",
+          "actions": [{ "type": "goto", "path": "/" }],
+          "assertions": [
+            { "testId": "subtotal", "equals": "$60.00" },
+            { "testId": "shipping-amount", "equals": "$8.00" },
+            { "testId": "order-total", "equals": "$68.00" }
+          ]
+        },
+        {
+          "id": "quantity-two",
+          "name": "Set the quantity to 2",
+          "actions": [{ "type": "fill", "testId": "product-quantity", "value": "2" }],
+          "assertions": [
+            { "testId": "subtotal", "equals": "$120.00" },
+            { "testId": "shipping-amount", "equals": "$0.00" },
+            { "testId": "order-total", "equals": "$120.00" }
+          ]
+        },
+        {
+          "id": "apply-coupon",
+          "name": "Apply coupon SAVE20",
+          "actions": [
+            { "type": "fill", "testId": "coupon-input", "value": "SAVE20" },
+            { "type": "click", "testId": "apply-coupon" }
+          ],
+          "assertions": [
+            { "testId": "coupon-message", "equals": "SAVE20 applied: 20% off" },
+            { "testId": "subtotal", "equals": "$120.00" },
+            { "testId": "discount-amount", "equals": "-$24.00" },
+            { "testId": "discounted-subtotal", "equals": "$96.00" },
+            { "testId": "shipping-amount", "equals": "$8.00" },
+            { "testId": "order-total", "equals": "$104.00" }
+          ]
+        },
+        {
+          "id": "place-order",
+          "name": "Place the order",
+          "actions": [{ "type": "click", "testId": "place-order" }],
+          "assertions": [{ "testId": "confirmation-total", "equals": "$104.00" }]
+        }
+      ]
+    }
+  ]
+}
